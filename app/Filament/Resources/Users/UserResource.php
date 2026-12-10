@@ -41,6 +41,8 @@ class UserResource extends Resource
                     ->visibility('public')
                     ->imageEditor()
                     ->circleCropper()
+                    ->imagePreviewHeight('160')
+                    ->helperText('Select and crop the image, then click Save changes to attach it to this user.')
                     ->maxSize(2048),
                 TextInput::make('name')->required()->maxLength(255),
                 TextInput::make('slug')->required()->unique(ignoreRecord: true),

@@ -29,7 +29,7 @@ test('public pages expose complete baseline seo metadata and brand assets', func
         ->assertSee('<meta property="og:site_name"', false)
         ->assertSee('<meta property="og:image" content="'.asset('images/abhivyakti-social-card.jpg').'">', false)
         ->assertSee('<meta name="twitter:image"', false)
-        ->assertSee('<link rel="icon" type="image/png" sizes="64x64" href="'.asset('favicon.png').'">', false)
+        ->assertSee('<link rel="icon" type="image/png" sizes="64x64" href="'.asset('favicon.png').'?v=20261210">', false)
         ->assertSee('"@type":"WebSite"', false)
         ->assertSee('"potentialAction"', false);
 
