@@ -1,0 +1,361 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+:root {
+    --abhivyakti-burgundy: #8b1e2d;
+    --abhivyakti-burgundy-dark: #65131f;
+    --abhivyakti-gold: #c99a45;
+    --abhivyakti-paper: #f5f0e7;
+    --abhivyakti-card: #fffdf8;
+    --abhivyakti-ink: #29231f;
+    --abhivyakti-muted: #746960;
+    --abhivyakti-border: #d9cdbd;
+}
+
+/* Editorial canvas */
+.fi-body {
+    background-color: var(--abhivyakti-paper);
+    background-image:
+        radial-gradient(circle at 84% 5%, rgb(139 30 45 / 0.055), transparent 24rem),
+        linear-gradient(rgb(41 35 31 / 0.022) 1px, transparent 1px);
+    background-size: auto, 100% 2rem;
+    color: var(--abhivyakti-ink);
+}
+
+.fi-main {
+    padding-block: clamp(1.25rem, 2vw, 2rem);
+    padding-inline: clamp(1.25rem, 2.75vw, 3rem);
+}
+
+.fi-page-content {
+    gap: clamp(2rem, 3vw, 3rem);
+    padding-bottom: clamp(1.5rem, 3vw, 3rem);
+}
+
+.fi-page-header-heading,
+.fi-section-header-heading,
+.fi-wi-stats-overview-stat-value,
+.fi-simple-header-heading {
+    color: var(--abhivyakti-ink);
+    font-family: 'Noto Serif Devanagari', Georgia, serif;
+    letter-spacing: -0.02em;
+}
+
+.fi-page-header-heading {
+    font-size: clamp(1.75rem, 3vw, 2.4rem);
+    font-weight: 700;
+}
+
+.fi-page-header-subheading {
+    color: var(--abhivyakti-muted);
+    max-width: 48rem;
+    font-size: 0.95rem;
+}
+
+/* Dark editorial navigation */
+.fi-sidebar,
+.fi-sidebar-header,
+.fi-sidebar-nav {
+    background: #29231f;
+}
+
+.fi-sidebar {
+    border-inline-end: 1px solid rgb(201 154 69 / 0.38);
+    box-shadow: 10px 0 32px rgb(41 35 31 / 0.12);
+}
+
+.fi-sidebar-header {
+    border-bottom: 1px solid rgb(255 255 255 / 0.09);
+    box-shadow: none;
+}
+
+.fi-sidebar-header-logo-ctn {
+    color: #fffdf8;
+    font-family: 'Noto Serif Devanagari', Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.abhivyakti-admin-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: inherit;
+    font-family: 'Noto Serif Devanagari', Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.abhivyakti-admin-brand__mark {
+    width: 2.5rem;
+    height: 2.5rem;
+    flex: none;
+    border: 1px solid rgb(201 154 69 / 0.55);
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 0.12);
+}
+
+.fi-sidebar-group-label {
+    color: #c8b9aa;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.fi-sidebar-item-btn {
+    border-radius: 0.35rem;
+    color: #e8ded2;
+    transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.fi-sidebar-item-label {
+    color: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.fi-sidebar-item-icon {
+    color: #c99a45;
+}
+
+.fi-sidebar-item-btn:hover {
+    background: rgb(255 255 255 / 0.075);
+    color: #fff;
+    transform: translateX(2px);
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    background: linear-gradient(100deg, rgb(139 30 45 / 0.95), rgb(101 19 31 / 0.92));
+    color: #fff;
+    box-shadow: inset 3px 0 0 var(--abhivyakti-gold), 0 7px 18px rgb(0 0 0 / 0.14);
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-icon {
+    color: #f0cf8a;
+}
+
+.fi-sidebar-footer {
+    border-top: 1px solid rgb(255 255 255 / 0.09);
+}
+
+/* Top bar */
+.fi-topbar {
+    background: rgb(255 253 248 / 0.92);
+    border-bottom: 1px solid var(--abhivyakti-border);
+    box-shadow: 0 5px 18px rgb(62 44 34 / 0.06);
+    backdrop-filter: blur(14px);
+}
+
+.fi-topbar::after {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--abhivyakti-burgundy) 0 44%, var(--abhivyakti-gold) 44% 56%, var(--abhivyakti-burgundy) 56%);
+    content: '';
+    opacity: 0.8;
+}
+
+/* Cards, widgets and tables */
+.fi-section:not(.fi-section-not-contained),
+.fi-ta-ctn,
+.fi-wi-stats-overview-stat,
+.fi-simple-main {
+    border: 1px solid var(--abhivyakti-border);
+    border-radius: 0.55rem;
+    background: rgb(255 253 248 / 0.96);
+    box-shadow: 0 12px 30px rgb(62 44 34 / 0.065);
+}
+
+.fi-section:not(.fi-section-not-contained) > .fi-section-header {
+    border-bottom: 1px solid rgb(217 205 189 / 0.75);
+    background: linear-gradient(110deg, rgb(245 240 231 / 0.8), rgb(255 253 248 / 0.45));
+}
+
+.fi-section.fi-section-not-contained {
+    gap: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+.fi-section.fi-section-not-contained > .fi-section-header {
+    padding-inline: 0.25rem;
+}
+
+.fi-section.fi-section-not-contained > .fi-section-content-ctn {
+    gap: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+.fi-wi-stats-overview-stat {
+    position: relative;
+    overflow: hidden;
+}
+
+.fi-wi-stats-overview-stat::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 4px;
+    background: linear-gradient(var(--abhivyakti-burgundy), var(--abhivyakti-gold));
+    content: '';
+}
+
+.fi-wi-stats-overview-stat-label {
+    color: var(--abhivyakti-muted);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.fi-ta-header {
+    border-bottom-color: var(--abhivyakti-border);
+    background: rgb(245 240 231 / 0.55);
+}
+
+.fi-ta-row {
+    transition: background-color 120ms ease;
+}
+
+.fi-ta-row:hover {
+    background: rgb(139 30 45 / 0.035);
+}
+
+.fi-ta-header-cell {
+    color: #5f534b;
+    font-size: 0.73rem;
+    font-weight: 700;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+}
+
+/* Forms */
+.fi-input-wrp {
+    border-radius: 0.4rem;
+    background: #fffefa;
+    box-shadow: 0 0 0 1px var(--abhivyakti-border);
+}
+
+.fi-input-wrp:focus-within {
+    box-shadow: 0 0 0 2px rgb(139 30 45 / 0.2), 0 0 0 1px var(--abhivyakti-burgundy);
+}
+
+.fi-fo-field-wrp-label label {
+    color: #4d433d;
+    font-weight: 700;
+}
+
+.fi-tabs {
+    gap: 0.25rem;
+    border: 1px solid var(--abhivyakti-border);
+    border-radius: 0.45rem;
+    background: rgb(255 253 248 / 0.88);
+    padding: 0.3rem;
+    box-shadow: 0 7px 20px rgb(62 44 34 / 0.045);
+}
+
+.fi-tabs-item {
+    border-radius: 0.3rem;
+}
+
+.fi-tabs-item.fi-active {
+    background: rgb(139 30 45 / 0.09);
+}
+
+.fi-tabs-item.fi-active .fi-tabs-item-label {
+    color: var(--abhivyakti-burgundy);
+    font-weight: 700;
+}
+
+.fi-btn.fi-color-primary {
+    background: linear-gradient(135deg, var(--abhivyakti-burgundy), var(--abhivyakti-burgundy-dark));
+    color: #fff;
+    box-shadow: 0 6px 14px rgb(101 19 31 / 0.18);
+}
+
+.fi-btn.fi-color-primary .fi-btn-label,
+.fi-btn.fi-color-primary .fi-icon {
+    color: #fff;
+}
+
+.fi-btn.fi-color-primary:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+}
+
+.fi-badge {
+    border-radius: 999px;
+}
+
+/* Login screen */
+.fi-simple-layout {
+    background-color: var(--abhivyakti-paper);
+    background-image:
+        radial-gradient(circle at 12% 15%, rgb(139 30 45 / 0.11), transparent 26rem),
+        radial-gradient(circle at 88% 80%, rgb(201 154 69 / 0.12), transparent 23rem);
+}
+
+.fi-simple-main {
+    border-top: 4px solid var(--abhivyakti-burgundy);
+}
+
+.fi-simple-main::before {
+    display: block;
+    width: 3.5rem;
+    height: 3px;
+    margin: 0 auto 1.5rem;
+    background: var(--abhivyakti-gold);
+    content: '';
+}
+
+/* Dark mode remains warm and readable */
+.dark .fi-body {
+    background-color: #1f1b19;
+    background-image: radial-gradient(circle at 85% 0%, rgb(139 30 45 / 0.15), transparent 28rem);
+    color: #eee5db;
+}
+
+.dark .fi-topbar,
+.dark .fi-section:not(.fi-section-not-contained),
+.dark .fi-ta-ctn,
+.dark .fi-wi-stats-overview-stat,
+.dark .fi-simple-main,
+.dark .fi-tabs {
+    border-color: #4b4038;
+    background: #2a2522;
+}
+
+.dark .fi-page-header-heading,
+.dark .fi-section-header-heading,
+.dark .fi-wi-stats-overview-stat-value,
+.dark .fi-simple-header-heading {
+    color: #fff8ef;
+}
+
+.dark .fi-input-wrp {
+    background: #241f1c;
+    box-shadow: 0 0 0 1px #584a40;
+}
+
+@media (max-width: 640px) {
+    .fi-main {
+        padding-block: 1rem;
+        padding-inline: 1rem;
+    }
+
+    .fi-page-header-heading {
+        font-size: 1.65rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fi-sidebar-item-btn,
+    .fi-ta-row,
+    .fi-btn {
+        transition: none;
+    }
+}
