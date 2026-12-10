@@ -27,9 +27,9 @@ The application is a server-rendered Laravel application. The public site uses B
 
 The Abhivyakti logo is deliberately multilingual. Its three letterforms are:
 
-- **अ** — Hindi
-- **D** — English
-- **ب** — Urdu (Ba)
+- **अ**: Hindi
+- **D**: English
+- **ب**: Urdu (Ba)
 
 These three symbols and their combined arrangement are part of the publication identity. Do not replace the mark with a Hindi-only `अ`, translate one symbol into another script, or simplify it to a single-language monogram. The production master is `public/images/abhivyakti-logo.png`; favicon and social-card derivatives live beside the other public assets. The approved palette is deep burgundy `#981b2d` with antique gold `#e3c477`.
 

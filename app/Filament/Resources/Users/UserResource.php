@@ -19,6 +19,7 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Support\Facades\Storage;
 
 class UserResource extends Resource
 {
@@ -56,7 +57,15 @@ class UserResource extends Resource
     public static function table(Table $table): Table
     {
         return $table->columns([
-            ImageColumn::make('avatar_path')->label('Avatar')->disk('public')->circular(),
+            ImageColumn::make('avatar_path')
+                ->label('Avatar')
+                ->getStateUsing(fn (User $record): ?string => filled($record->avatar_path) && Storage::disk('public')->exists($record->avatar_path)
+                    ? $record->avatar_path
+                    : null)
+                ->defaultImageUrl(asset('images/avatar-placeholder.svg'))
+                ->alt(fn (User $record): string => $record->name)
+                ->disk('public')
+                ->circular(),
             TextColumn::make('name')->searchable()->sortable(),
             TextColumn::make('email')->searchable(),
             TextColumn::make('role')

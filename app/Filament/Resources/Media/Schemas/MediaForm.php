@@ -198,7 +198,7 @@ class MediaForm
                     ->schema([
                         TextEntry::make('attachment_labels')
                             ->label('Attached to')
-                            ->state(fn (?Media $record): array => $record?->attachmentLabels() ?: ['Not attached — safe to delete.'])
+                            ->state(fn (?Media $record): array => $record?->attachmentLabels() ?: ['Not attached - safe to delete.'])
                             ->bulleted(),
                     ])
                     ->visible(fn (?Media $record): bool => $record !== null),

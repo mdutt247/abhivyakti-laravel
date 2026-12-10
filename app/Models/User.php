@@ -4,15 +4,15 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
-use Filament\Models\Contracts\HasAvatar;
 use Filament\Models\Contracts\FilamentUser;
+use Filament\Models\Contracts\HasAvatar;
 use Filament\Panel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Illuminate\Support\Str;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class User extends Authenticatable implements FilamentUser, HasAvatar
 {
@@ -66,9 +66,11 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
 
     public function getFilamentAvatarUrl(): ?string
     {
-        return $this->avatar_path
-            ? Storage::disk('public')->url($this->avatar_path)
-            : null;
+        if (blank($this->avatar_path) || ! Storage::disk('public')->exists($this->avatar_path)) {
+            return null;
+        }
+
+        return Storage::disk('public')->url($this->avatar_path);
     }
 
     public function getAvatarUrlAttribute(): ?string
@@ -109,7 +111,7 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
         });
 
         static::creating(function (self $user): void {
-            $user->slug ??= Str::slug($user->name) . '-' . Str::lower(Str::random(5));
+            $user->slug ??= Str::slug($user->name).'-'.Str::lower(Str::random(5));
         });
     }
 }

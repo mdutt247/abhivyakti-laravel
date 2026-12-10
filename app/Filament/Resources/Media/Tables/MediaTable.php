@@ -56,7 +56,7 @@ class MediaTable
                     ->bulleted()
                     ->limitList(3)
                     ->expandableLimitedList()
-                    ->placeholder('Not attached — safe to delete')
+                    ->placeholder('Not attached - safe to delete')
                     ->wrap(),
 
                 TextColumn::make('file_size')

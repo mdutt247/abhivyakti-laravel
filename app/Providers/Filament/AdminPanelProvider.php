@@ -35,10 +35,11 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->passwordReset()
             ->brandName(fn (): string => __('ui.admin_brand'))
             ->brandLogo(fn () => view('filament.admin.brand'))
             ->brandLogoHeight('3rem')
-            ->favicon(asset('favicon.png'))
+            ->favicon(asset('favicon.png').'?v=20261210')
             ->font(
                 'Noto Sans Devanagari',
                 'https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap',
