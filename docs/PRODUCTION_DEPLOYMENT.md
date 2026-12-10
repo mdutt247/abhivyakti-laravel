@@ -88,13 +88,13 @@ MAIL_PORT=587
 MAIL_USERNAME=REPLACE_WITH_SMTP_USERNAME
 MAIL_PASSWORD=REPLACE_WITH_SMTP_PASSWORD
 MAIL_SCHEME=null
-MAIL_FROM_ADDRESS=info@aatmabhivyakti.in
+MAIL_FROM_ADDRESS=hello@mditech.net
 MAIL_FROM_NAME="Abhivyakti"
 
 PUBLICATION_NAME="अभिव्यक्ति"
 PUBLICATION_TAGLINE="The Voice of Soul"
 PUBLICATION_DESCRIPTION="हिंदी कहानियाँ, कविताएँ, शायरी, व्यंग्य और विचार।"
-PUBLICATION_CONTACT_EMAIL=info@aatmabhivyakti.in
+PUBLICATION_CONTACT_EMAIL=hello@mditech.net
 PUBLICATION_FACEBOOK_URL=https://www.facebook.com/aatmabhivyakti.in
 PUBLICATION_TWITTER_URL=https://twitter.com/aatmabhivyakti
 DEVELOPER_NAME="Your development company"

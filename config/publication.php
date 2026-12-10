@@ -7,7 +7,7 @@ return [
         'PUBLICATION_DESCRIPTION',
         'हिंदी कहानियाँ, कविताएँ, शायरी, व्यंग्य और विचार।'
     ),
-    'contact_email' => env('PUBLICATION_CONTACT_EMAIL', 'info@aatmabhivyakti.in'),
+    'contact_email' => env('PUBLICATION_CONTACT_EMAIL', 'hello@mditech.net'),
     'email' => [
         'logo' => env('PUBLICATION_EMAIL_LOGO', 'images/abhivyakti-logo.png'),
         'primary_color' => env('PUBLICATION_EMAIL_PRIMARY_COLOR', '#8b1e2d'),

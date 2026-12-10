@@ -1,5 +1,5 @@
-<nav class="relative z-20 bg-card/95 text-text border-b border-primary" aria-label="Primary navigation">
-    <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-10 flex gap-7 py-3 text-sm font-semibold overflow-x-auto md:overflow-visible">
+<nav class="relative z-20 bg-card/95 text-text border-b border-primary overflow-x-clip" aria-label="Primary navigation">
+    <div class="w-full min-w-0 max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-10 flex gap-7 py-3 text-sm font-semibold overflow-x-auto overscroll-x-contain md:overflow-visible">
 
         @forelse($menus->get('primary', collect()) as $item)
             @php($hasAuthorDropdown = $item->link_type === 'authors' && $navigationAuthors->isNotEmpty())

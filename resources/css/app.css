@@ -22,9 +22,17 @@
 }
 
 @layer base {
-    html { overflow-x: hidden; scroll-behavior: smooth; }
+    html {
+        max-width: 100%;
+        overflow-x: hidden;
+        overflow-x: clip;
+        scroll-behavior: smooth;
+    }
     body {
+        max-width: 100%;
         min-width: 320px;
+        overflow-x: hidden;
+        overflow-x: clip;
         background-color: var(--color-bg);
         background-image: radial-gradient(circle at 15% 10%, rgb(139 30 45 / .035), transparent 24rem), linear-gradient(rgb(41 35 31 / .025) 1px, transparent 1px);
         background-size: auto, 100% 2rem;
