@@ -28,3 +28,18 @@ test('an admin user can request a password reset link', function () {
 
     Notification::assertSentTo($user, ResetPassword::class);
 });
+
+test('password reset email uses the publication branding', function () {
+    $user = User::factory()->create(['role' => 'admin']);
+    $notification = new ResetPassword('test-token');
+    $notification->url = 'https://example.test/admin/password-reset/reset?token=test-token';
+
+    $html = (string) $notification->toMail($user)->render();
+
+    expect($html)
+        ->toContain(config('publication.name'))
+        ->toContain(config('publication.tagline'))
+        ->toContain(asset(config('publication.email.logo')))
+        ->toContain(config('publication.email.primary_color'))
+        ->toContain(config('publication.contact_email'));
+});
