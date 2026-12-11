@@ -1,3 +1,25 @@
+@once
+    <style>
+        [data-mobile-menu] .mobile-menu-close-state {
+            display: none;
+        }
+
+        [data-mobile-menu][open] > .mobile-menu-summary .mobile-menu-open-state {
+            display: none;
+        }
+
+        [data-mobile-menu][open] > .mobile-menu-summary .mobile-menu-close-state {
+            display: block;
+        }
+
+        [data-mobile-menu][open] > .mobile-menu-summary > span:last-child {
+            background-color: var(--color-primary);
+            border-color: var(--color-primary);
+            color: white;
+        }
+    </style>
+@endonce
+
 <nav class="relative z-20 bg-card/95 text-text border-b border-primary overflow-x-clip md:overflow-visible" aria-label="{{ __('ui.primary_navigation') }}">
     <div class="md:hidden w-full max-w-[90rem] mx-auto px-4 sm:px-6">
         <details class="mobile-navigation" data-mobile-menu>
