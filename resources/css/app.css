@@ -85,6 +85,15 @@
         line-height: 1.5;
     }
 
+    .mobile-menu-summary {
+        list-style: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .mobile-menu-summary::-webkit-details-marker {
+        display: none;
+    }
+
     input[type='checkbox'],
     input[type='radio'],
     select {

@@ -35,6 +35,17 @@ test('publication branding and literary navigation are seeded', function () {
         ->assertSee(route('legacy.cookies'));
 });
 
+test('mobile navigation uses an accessible hamburger disclosure', function () {
+    $this->seed(MenuItemSeeder::class);
+
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('data-mobile-menu', false)
+        ->assertSee(__('ui.open_menu'))
+        ->assertSee(__('ui.close_menu'))
+        ->assertSee('mobile-menu-summary', false);
+});
+
 test('legacy category and post paths remain accessible', function () {
     $author = User::factory()->create();
     $category = Category::create([
@@ -62,7 +73,7 @@ test('legacy category and post paths remain accessible', function () {
     $this->get('/kavita-shayari/mobilenama')
         ->assertOk()
         ->assertSee('मोबाइलनामा')
-        ->assertSee('href="' . url('/kavita-shayari/mobilenama') . '"', false);
+        ->assertSee('href="'.url('/kavita-shayari/mobilenama').'"', false);
     $this->get('/kahani/mobilenama')->assertNotFound();
 
     $this->get('/sitemap.xml')
