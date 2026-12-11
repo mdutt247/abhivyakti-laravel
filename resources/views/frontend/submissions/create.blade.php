@@ -4,12 +4,6 @@
 @section('meta_description', __('ui.submit_work_description'))
 @section('robots', 'noindex, follow')
 
-@section('head')
-    @if(config('services.turnstile.enabled') && config('services.turnstile.site_key'))
-        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-    @endif
-@endsection
-
 @section('content')
 <div class="max-w-4xl mx-auto">
     <header class="text-center mb-8 sm:mb-10">
@@ -82,16 +76,7 @@
                     <label for="terms" class="text-sm text-muted">{{ __('ui.submission_terms') }}</label>
                 </div>
 
-                @if(config('services.turnstile.enabled'))
-                    <div class="sm:col-span-2">
-                        @if(config('services.turnstile.site_key'))
-                            <div class="cf-turnstile" data-sitekey="{{ config('services.turnstile.site_key') }}" data-theme="light"></div>
-                        @else
-                            <p class="text-red-700">{{ __('ui.turnstile_unavailable') }}</p>
-                        @endif
-                        @error('cf-turnstile-response')<p class="text-sm text-red-600 mt-1">{{ $message }}</p>@enderror
-                    </div>
-                @endif
+                <x-turnstile class="sm:col-span-2" />
 
                 <div class="sm:col-span-2">
                     <button @disabled(config('services.turnstile.enabled') && ! config('services.turnstile.site_key')) class="submission-button inline-flex items-center justify-center bg-primary hover:bg-primary-dark disabled:opacity-50 text-white font-semibold rounded-sm shadow-sm">

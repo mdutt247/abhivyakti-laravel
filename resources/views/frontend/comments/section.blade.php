@@ -107,8 +107,10 @@
                 @error('content')<p class="text-sm text-red-600 mt-1">{{ $message }}</p>@enderror
             </div>
 
+            <x-turnstile field="comment_turnstile_response" class="sm:col-span-2" />
+
             <div class="sm:col-span-2">
-                <button class="inline-flex min-h-12 w-full sm:w-auto items-center justify-center bg-primary hover:bg-primary-dark text-white rounded-sm px-7 py-3 font-semibold shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">{{ __('ui.submit_response') }}</button>
+                <button @disabled(config('services.turnstile.enabled') && ! config('services.turnstile.site_key')) class="inline-flex min-h-12 w-full sm:w-auto items-center justify-center bg-primary hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-50 text-white rounded-sm px-7 py-3 font-semibold shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">{{ __('ui.submit_response') }}</button>
             </div>
         </form>
         </div>

@@ -4,14 +4,32 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Subscriber;
+use App\Services\TurnstileVerifier;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class SubscriberController extends Controller
 {
-    public function store(Request $request)
+    public function store(Request $request, TurnstileVerifier $turnstile)
     {
-        $data = $request->validate(['email' => ['required', 'email:rfc', 'max:255']]);
+        // Do not reveal honeypot detection or spend a Turnstile request on bots.
+        if (filled($request->input('newsletter_website'))) {
+            return back()->with('newsletter_success', __('ui.newsletter_subscribed', ['publication' => __('ui.brand_name')]));
+        }
+
+        $data = $request->validate([
+            'email' => ['required', 'email:rfc', 'max:255'],
+            'newsletter_website' => ['nullable', 'string', 'max:255'],
+            'newsletter_turnstile_response' => [Rule::requiredIf(config('services.turnstile.enabled')), 'nullable', 'string'],
+        ]);
+
+        if (! $turnstile->verify($data['newsletter_turnstile_response'] ?? null, $request->ip())) {
+            throw ValidationException::withMessages([
+                'newsletter_turnstile_response' => __('ui.turnstile_failed'),
+            ]);
+        }
 
         Subscriber::query()->updateOrCreate(
             ['email' => Str::lower($data['email'])],

@@ -45,10 +45,17 @@
         <div>
             <h4 class="font-serif text-base font-semibold text-[#e8c77e]">{{ __('ui.newsletter') }}</h4>
             @if(session('newsletter_success'))<p class="text-green-300 mt-2">{{ session('newsletter_success') }}</p>@endif
-            <form method="POST" action="{{ route('newsletter.store') }}" class="mt-2 flex gap-2">@csrf
-                <label class="sr-only" for="newsletter-email">{{ __('ui.email_address') }}</label>
-                <input id="newsletter-email" type="email" name="email" required placeholder="{{ __('ui.your_email') }}" class="min-w-0 w-full px-3 py-2 text-text bg-card border border-white/20">
-                <button class="bg-primary px-3 py-2 font-semibold hover:bg-primary-dark">{{ __('ui.subscribe') }}</button>
+            <form method="POST" action="{{ route('newsletter.store') }}" class="mt-2 space-y-2">@csrf
+                <div class="hidden" aria-hidden="true">
+                    <label for="newsletter-website">Website</label>
+                    <input id="newsletter-website" name="newsletter_website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+                <div class="flex gap-2">
+                    <label class="sr-only" for="newsletter-email">{{ __('ui.email_address') }}</label>
+                    <input id="newsletter-email" type="email" name="email" required placeholder="{{ __('ui.your_email') }}" class="min-w-0 w-full px-3 py-2 text-text bg-card border border-white/20">
+                    <button @disabled(config('services.turnstile.enabled') && ! config('services.turnstile.site_key')) class="bg-primary px-3 py-2 font-semibold hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-50">{{ __('ui.subscribe') }}</button>
+                </div>
+                <x-turnstile field="newsletter_turnstile_response" theme="dark" />
             </form>
         </div>
     </div>

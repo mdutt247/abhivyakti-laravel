@@ -191,6 +191,8 @@ test('search returns only matching published posts', function () {
 });
 
 test('newsletter subscription and token unsubscribe work', function () {
+    config(['services.turnstile.enabled' => false]);
+
     $this->post(route('newsletter.store'), ['email' => 'reader@example.com'])->assertRedirect();
     $subscriber = Subscriber::firstOrFail();
     expect($subscriber->is_active)->toBeTrue();

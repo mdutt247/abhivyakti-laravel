@@ -8,6 +8,8 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 uses(RefreshDatabase::class);
 
 beforeEach(function () {
+    config(['services.turnstile.enabled' => false]);
+
     $this->author = User::factory()->create();
     $this->post = Post::create([
         'user_id' => $this->author->id,
