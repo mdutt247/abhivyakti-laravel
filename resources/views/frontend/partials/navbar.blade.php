@@ -85,14 +85,14 @@
         </details>
     </div>
 
-    <div class="hidden w-full max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-10 md:flex gap-7 py-3 text-sm font-semibold">
+    <div class="desktop-navigation hidden w-full max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-10 md:flex gap-7 py-3 text-sm font-semibold">
         @forelse($menus->get('primary', collect()) as $item)
             @php($hasAuthorDropdown = $item->link_type === 'authors' && $navigationAuthors->isNotEmpty())
-            <div class="group relative shrink-0">
+            <div class="desktop-menu-group group relative shrink-0">
                 <x-menu-link :item="$item" class="hover:text-primary transition-colors" />
 
                 @if($item->children->isNotEmpty() || $hasAuthorDropdown)
-                    <div class="hidden group-hover:block group-focus-within:block absolute top-full left-0 z-20 min-w-52 pt-3">
+                    <div class="desktop-submenu hidden group-hover:block absolute top-full left-0 z-20 min-w-52 pt-3">
                         <div class="bg-card text-text rounded-sm shadow-xl border border-border py-2">
                             @foreach($item->children as $child)
                                 <x-menu-link :item="$child" class="block px-4 py-2 hover:bg-bg hover:text-primary" />

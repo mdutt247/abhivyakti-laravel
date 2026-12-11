@@ -94,6 +94,16 @@
         display: none;
     }
 
+    /* Mouse clicks must not pin a dropdown open; keyboard focus remains accessible. */
+    .desktop-menu-group:has(:focus-visible) > .desktop-submenu {
+        display: block;
+    }
+
+    .desktop-navigation:has(.desktop-menu-group:hover)
+        .desktop-menu-group:not(:hover) > .desktop-submenu {
+        display: none;
+    }
+
     input[type='checkbox'],
     input[type='radio'],
     select {

@@ -49,6 +49,17 @@ test('mobile navigation uses an accessible hamburger disclosure', function () {
         ->assertSee('mobile-menu-summary', false);
 });
 
+test('desktop navigation keeps only the active submenu visible', function () {
+    $this->seed(MenuItemSeeder::class);
+
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('desktop-navigation', false)
+        ->assertSee('desktop-menu-group', false)
+        ->assertSee('desktop-submenu', false)
+        ->assertDontSee('group-focus-within:block', false);
+});
+
 test('legacy category and post paths remain accessible', function () {
     $author = User::factory()->create();
     $category = Category::create([
