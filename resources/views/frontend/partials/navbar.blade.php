@@ -1,20 +1,20 @@
 <nav class="relative z-20 bg-card/95 text-text border-b border-primary overflow-x-clip md:overflow-visible" aria-label="{{ __('ui.primary_navigation') }}">
     <div class="md:hidden w-full max-w-[90rem] mx-auto px-4 sm:px-6">
-        <details class="group" data-mobile-menu>
-            <summary class="mobile-menu-summary flex min-h-12 cursor-pointer items-center justify-between gap-4 py-3 font-semibold text-primary focus-visible:outline-offset-[-2px]">
-                <span class="flex items-center gap-3">
-                    <span class="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-white shadow-sm" aria-hidden="true">
-                        <svg class="h-5 w-5 group-open:hidden" viewBox="0 0 24 24" fill="none">
-                            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                        </svg>
-                        <svg class="hidden h-5 w-5 group-open:block" viewBox="0 0 24 24" fill="none">
-                            <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                        </svg>
-                    </span>
-                    <span class="font-serif text-lg">{{ __('ui.menu') }}</span>
+        <details class="mobile-navigation" data-mobile-menu>
+            <summary class="mobile-menu-summary flex min-h-14 cursor-pointer items-center justify-between gap-4 py-2.5 font-semibold focus-visible:outline-offset-[-2px]">
+                <span class="min-w-0">
+                    <span class="block font-serif text-lg leading-tight text-text">{{ __('ui.menu') }}</span>
+                    <span class="mobile-menu-open-state mt-0.5 block text-xs font-medium tracking-wide text-muted">{{ __('ui.open_menu') }}</span>
+                    <span class="mobile-menu-close-state mt-0.5 text-xs font-medium tracking-wide text-primary">{{ __('ui.close_menu') }}</span>
                 </span>
-                <span class="text-xs font-medium tracking-wide text-muted group-open:hidden">{{ __('ui.open_menu') }}</span>
-                <span class="hidden text-xs font-medium tracking-wide text-muted group-open:inline">{{ __('ui.close_menu') }}</span>
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-primary/25 bg-bg text-primary transition-colors" aria-hidden="true">
+                    <svg class="mobile-menu-open-state h-5 w-5" viewBox="0 0 24 24" fill="none">
+                        <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <svg class="mobile-menu-close-state h-5 w-5" viewBox="0 0 24 24" fill="none">
+                        <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </span>
             </summary>
 
             <div class="max-h-[70vh] space-y-2 overflow-y-auto border-t border-border py-3 pb-5" aria-label="{{ __('ui.mobile_navigation') }}">

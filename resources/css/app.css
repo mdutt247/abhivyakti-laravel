@@ -94,6 +94,24 @@
         display: none;
     }
 
+    .mobile-menu-close-state {
+        display: none;
+    }
+
+    [data-mobile-menu][open] > .mobile-menu-summary .mobile-menu-open-state {
+        display: none;
+    }
+
+    [data-mobile-menu][open] > .mobile-menu-summary .mobile-menu-close-state {
+        display: block;
+    }
+
+    [data-mobile-menu][open] > .mobile-menu-summary > span:last-child {
+        background-color: var(--color-primary);
+        border-color: var(--color-primary);
+        color: white;
+    }
+
     input[type='checkbox'],
     input[type='radio'],
     select {

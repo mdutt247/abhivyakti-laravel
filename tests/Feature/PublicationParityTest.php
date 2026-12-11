@@ -43,6 +43,8 @@ test('mobile navigation uses an accessible hamburger disclosure', function () {
         ->assertSee('data-mobile-menu', false)
         ->assertSee(__('ui.open_menu'))
         ->assertSee(__('ui.close_menu'))
+        ->assertSee('mobile-menu-open-state', false)
+        ->assertSee('mobile-menu-close-state', false)
         ->assertSee('mobile-menu-summary', false);
 });
 
