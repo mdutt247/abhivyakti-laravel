@@ -552,12 +552,12 @@ The model synchronizes `is_admin` automatically when the user is saved. Do not c
 
 ## 14. Tests and quality checks
 
-GitHub Actions runs `.github/workflows/ci.yml` for every push and pull request, and it can also be started manually. The workflow runs two independent jobs:
+GitHub Actions runs `.github/workflows/ci.yml` for every push and pull request, and it can also be started manually. The workflow runs two linked jobs:
 
-- PHP tests on PHP 8.4 with SQLite in memory, using the test environment from `phpunit.xml`.
-- Production PHP dependencies plus a clean Node.js 22 installation followed by the production Vite build. Composer dependencies are required because the admin stylesheet imports Filament's theme source from `vendor`.
+- The frontend job installs production PHP dependencies and a clean Node.js 22 dependency tree, builds the Vite assets, and uploads `public/build` as a short-lived workflow artifact. Composer dependencies are required because the admin stylesheet imports Filament's theme source from `vendor`.
+- The PHP test job waits for that build, downloads it into `public/build`, and then runs the suite on PHP 8.4 with SQLite in memory using the test environment from `phpunit.xml`.
 
-The PHP job validates `composer.json` and `composer.lock`, installs locked dependencies, prepares an application key, and runs the complete Laravel test suite. The frontend job uses `npm ci`, so `package.json` and `package-lock.json` must remain synchronized.
+The artifact handoff is required because GitHub-hosted jobs use isolated filesystems; building assets in one job does not otherwise make the Vite manifest available to another. The PHP job validates `composer.json` and `composer.lock`, installs locked dependencies, prepares an application key, and runs the complete Laravel test suite. The frontend job uses `npm ci`, so `package.json` and `package-lock.json` must remain synchronized.
 
 Run the complete test suite:
 
