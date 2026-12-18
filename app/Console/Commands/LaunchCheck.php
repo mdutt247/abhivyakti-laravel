@@ -99,6 +99,17 @@ class LaunchCheck extends Command
             $turnstileEnabled && $turnstileConfigured ? 'pass' : ($turnstileEnabled ? 'fail' : 'warn'),
             $turnstileConfigured ? 'Site and secret keys configured' : 'Set TURNSTILE_SITE_KEY and TURNSTILE_SECRET_KEY'
         );
+        $failureEmailEnabled = (bool) config('monitoring.failure_email.enabled');
+        $failureEmailConfigured = filled(config('monitoring.failure_email.to'))
+            && filled(config('monitoring.server_identity'))
+            && config('monitoring.server_identity') !== 'unconfigured-server';
+        $this->check(
+            'Production failure email',
+            $failureEmailEnabled && $failureEmailConfigured ? 'pass' : ($failureEmailEnabled ? 'fail' : 'warn'),
+            $failureEmailConfigured
+                ? 'Recipient and stable server identity configured'
+                : 'Set FAILURE_EMAIL_TO and SERVER_IDENTITY'
+        );
 
         $this->renderResults();
 

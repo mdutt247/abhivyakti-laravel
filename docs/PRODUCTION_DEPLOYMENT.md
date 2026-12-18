@@ -91,6 +91,10 @@ MAIL_SCHEME=null
 MAIL_FROM_ADDRESS=hello@mditech.net
 MAIL_FROM_NAME="Abhivyakti"
 
+SERVER_IDENTITY=abhivyakti-production-web-01
+FAILURE_EMAIL_ENABLED=true
+FAILURE_EMAIL_TO=operations@example.com
+
 PUBLICATION_NAME="अभिव्यक्ति"
 PUBLICATION_TAGLINE="The Voice of Soul"
 PUBLICATION_DESCRIPTION="हिंदी कहानियाँ, कविताएँ, शायरी, व्यंग्य और विचार।"
@@ -105,6 +109,8 @@ TURNSTILE_ENABLED=true
 TURNSTILE_SITE_KEY=REPLACE_WITH_CLOUDFLARE_TURNSTILE_SITE_KEY
 TURNSTILE_SECRET_KEY=REPLACE_WITH_CLOUDFLARE_TURNSTILE_SECRET_KEY
 ```
+
+`SERVER_IDENTITY` must be a stable, human-readable identifier that survives deployments and restarts. Use a different value for each production node, such as `abhivyakti-production-web-01`; do not derive it from an ephemeral container or automatically generated hostname. Reportable production exceptions include this identity in both the failure-email subject and body. Failure emails are disabled outside the `production` environment and are skipped when `FAILURE_EMAIL_ENABLED=false`.
 
 Create a Cloudflare Turnstile widget for the production hostname. The site key is rendered in the public submission form; the secret key must remain only in the server environment. Production launch checks fail when Turnstile is enabled without both keys.
 

@@ -5,6 +5,7 @@ use App\Models\Post;
 use App\Models\Subscriber;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Http;
 
 uses(RefreshDatabase::class);
@@ -25,6 +26,14 @@ beforeEach(function () {
         'status' => 'published',
         'published_at' => now(),
     ]);
+});
+
+test('turnstile component renders when no shared errors variable exists', function () {
+    $html = Blade::render('<x-turnstile />');
+
+    expect($html)
+        ->toContain('class="cf-turnstile"')
+        ->toContain('data-response-field-name="cf-turnstile-response"');
 });
 
 test('comment and newsletter forms render distinct turnstile fields and honeypots', function () {

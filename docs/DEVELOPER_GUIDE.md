@@ -579,6 +579,8 @@ npm run build
 
 Tests cover publishing, authorization, user-resource URLs, localization, navigation, menus, comments, advertisements, WordPress migration, launch checks, inline media, structured publication behavior, and legacy URLs.
 
+Production exception reporting is configured through `config/monitoring.php`. `SERVER_IDENTITY` supplies the stable node name included in failure-email subjects and bodies; `FAILURE_EMAIL_ENABLED` and `FAILURE_EMAIL_TO` control delivery. The reporter runs only when `APP_ENV=production`, omits query strings from request details, and logs notification-delivery failures without replacing the original exception report.
+
 When changing a permission, add or update policy and feature tests. When changing a public URL, add redirect and canonical behavior tests. When changing publishing logic, test draft, future, due, published, archived, and soft-deleted records separately.
 
 ## 15. Commands and scheduled work

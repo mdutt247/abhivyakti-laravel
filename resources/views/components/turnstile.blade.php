@@ -3,6 +3,15 @@
     'theme' => 'light',
 ])
 
+@php
+    $turnstileErrorBag = request()->hasSession()
+        ? request()->session()->get('errors')
+        : null;
+    $turnstileError = $turnstileErrorBag instanceof \Illuminate\Support\ViewErrorBag
+        ? $turnstileErrorBag->first($field)
+        : null;
+@endphp
+
 @if(config('services.turnstile.enabled'))
     <div {{ $attributes->class(['turnstile-field']) }}>
         @if(config('services.turnstile.site_key'))
@@ -17,8 +26,8 @@
             <p class="text-sm text-red-600">{{ __('ui.turnstile_unavailable') }}</p>
         @endif
 
-        @error($field)
-            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-        @enderror
+        @if($turnstileError)
+            <p class="mt-1 text-sm text-red-600">{{ $turnstileError }}</p>
+        @endif
     </div>
 @endif
